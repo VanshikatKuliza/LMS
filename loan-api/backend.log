@@ -1,0 +1,76 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.lms:loan-api >--------------------------
+[INFO] Building loan-api 0.0.1-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot-maven-plugin:2.7.18:run (default-cli) > test-compile @ loan-api >>>
+[INFO] 
+[INFO] --- maven-resources-plugin:3.2.0:resources (default-resources) @ loan-api ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 1 resource
+[INFO] Copying 6 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.8.1:compile (default-compile) @ loan-api ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 69 source files to /home/kuliza-570/Desktop/LMS/loan-api/target/classes
+[INFO] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/config/LoggingConfig.java: /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/config/LoggingConfig.java uses or overrides a deprecated API.
+[INFO] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/config/LoggingConfig.java: Recompile with -Xlint:deprecation for details.
+[INFO] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/controller/LoanCalculationController.java: /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/controller/LoanCalculationController.java uses unchecked or unsafe operations.
+[INFO] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/controller/LoanCalculationController.java: Recompile with -Xlint:unchecked for details.
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/service/DisbursementScheduleService.java:[7,25] cannot find symbol
+  symbol:   class ValidationException
+  location: package com.lms.exception
+[ERROR] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/service/DisbursementScheduleService.java:[135,23] cannot find symbol
+  symbol:   class ValidationException
+  location: class com.lms.service.DisbursementScheduleService
+[ERROR] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/service/DisbursementScheduleService.java:[145,27] cannot find symbol
+  symbol:   class ValidationException
+  location: class com.lms.service.DisbursementScheduleService
+[ERROR] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/service/DisbursementScheduleService.java:[154,27] cannot find symbol
+  symbol:   class ValidationException
+  location: class com.lms.service.DisbursementScheduleService
+[ERROR] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/service/DisbursementScheduleService.java:[215,23] cannot find symbol
+  symbol:   class ValidationException
+  location: class com.lms.service.DisbursementScheduleService
+[ERROR] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/service/DisbursementScheduleService.java:[219,23] cannot find symbol
+  symbol:   class ValidationException
+  location: class com.lms.service.DisbursementScheduleService
+[INFO] 6 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.959 s
+[INFO] Finished at: 2025-09-16T14:47:46+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.8.1:compile (default-compile) on project loan-api: Compilation failure: Compilation failure: 
+[ERROR] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/service/DisbursementScheduleService.java:[7,25] cannot find symbol
+[ERROR]   symbol:   class ValidationException
+[ERROR]   location: package com.lms.exception
+[ERROR] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/service/DisbursementScheduleService.java:[135,23] cannot find symbol
+[ERROR]   symbol:   class ValidationException
+[ERROR]   location: class com.lms.service.DisbursementScheduleService
+[ERROR] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/service/DisbursementScheduleService.java:[145,27] cannot find symbol
+[ERROR]   symbol:   class ValidationException
+[ERROR]   location: class com.lms.service.DisbursementScheduleService
+[ERROR] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/service/DisbursementScheduleService.java:[154,27] cannot find symbol
+[ERROR]   symbol:   class ValidationException
+[ERROR]   location: class com.lms.service.DisbursementScheduleService
+[ERROR] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/service/DisbursementScheduleService.java:[215,23] cannot find symbol
+[ERROR]   symbol:   class ValidationException
+[ERROR]   location: class com.lms.service.DisbursementScheduleService
+[ERROR] /home/kuliza-570/Desktop/LMS/loan-api/src/main/java/com/lms/service/DisbursementScheduleService.java:[219,23] cannot find symbol
+[ERROR]   symbol:   class ValidationException
+[ERROR]   location: class com.lms.service.DisbursementScheduleService
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

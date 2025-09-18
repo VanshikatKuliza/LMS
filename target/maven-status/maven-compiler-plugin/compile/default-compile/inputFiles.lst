@@ -1,0 +1,15 @@
+/home/kuliza-570/Desktop/LMS/src/main/java/com/lms/model/json/RatePhaseJson.java
+/home/kuliza-570/Desktop/LMS/src/main/java/com/lms/simulator/LoanSimulator.java
+/home/kuliza-570/Desktop/LMS/src/main/java/com/lms/model/json/TestSuite.java
+/home/kuliza-570/Desktop/LMS/src/main/java/com/lms/model/EMILoan.java
+/home/kuliza-570/Desktop/LMS/src/main/java/com/lms/model/Loan.java
+/home/kuliza-570/Desktop/LMS/src/main/java/com/lms/model/json/ExpectedResults.java
+/home/kuliza-570/Desktop/LMS/src/main/java/com/lms/model/AmortizationEntry.java
+/home/kuliza-570/Desktop/LMS/src/main/java/com/lms/model/LoanSummary.java
+/home/kuliza-570/Desktop/LMS/src/main/java/com/lms/model/RatePhase.java
+/home/kuliza-570/Desktop/LMS/src/main/java/com/lms/util/JsonTestRunnerNew.java
+/home/kuliza-570/Desktop/LMS/src/main/java/com/lms/model/CompoundingFrequency.java
+/home/kuliza-570/Desktop/LMS/src/main/java/com/lms/model/BulletLoan.java
+/home/kuliza-570/Desktop/LMS/src/main/java/com/lms/model/BalloonLoan.java
+/home/kuliza-570/Desktop/LMS/src/main/java/com/lms/model/json/ValueWithTolerance.java
+/home/kuliza-570/Desktop/LMS/src/main/java/com/lms/model/json/TestCase.java

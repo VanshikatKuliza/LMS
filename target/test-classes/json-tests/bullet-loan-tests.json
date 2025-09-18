@@ -1,0 +1,44 @@
+{
+    "testSuite": "BulletLoanTests",
+    "description": "JSON-based test cases for Bullet Loan functionality",
+    "tests": [
+      {
+        "testName": "multipleRatePhases",
+        "description": "Test bullet loan with changing interest rates",
+        "loanType": "BULLET",
+        "principal": 200000.0,
+        "totalMonths": 18,
+        "startYear": 2024,
+        "startMonth": 1,
+        "ratePhases": [
+          {
+            "months": 6,
+            "annualRate": 8.0
+          },
+          {
+            "months": 6,
+            "annualRate": 12.0
+          },
+          {
+            "months": 6,
+            "annualRate": 15.0
+          }
+        ],
+        "expectedResults": {
+          "scheduleSize": 18,
+          "finalPaymentGreaterThanPrincipal": true,
+          "allEmiPaymentsZero": true,
+          "balanceIncreases": true,
+          "finalBulletPayment": {
+            "value": 238186.72,
+            "tolerance": 2.0
+          },
+          "totalInterest": {
+            "value": 38186.72,
+            "tolerance": 1.0
+          }
+        }
+      }
+    ]
+  }
+  

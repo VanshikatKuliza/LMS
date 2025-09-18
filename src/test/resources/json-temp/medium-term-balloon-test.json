@@ -1,0 +1,45 @@
+{
+  "tests": [
+    {
+      "testName": "mediumTermBalloon",
+      "description": "Test balloon loan with 40% balloon percentage, 3-year term at 9% fixed annual interest",
+      "loanType": "BALLOON",
+      "principal": 120000.0,
+      "totalMonths": 36,
+      "startYear": 2024,
+      "startMonth": 1,
+      "balloonPercentage": 0.4,
+      "ratePhases": [
+        {
+          "months": 36,
+          "annualRate": 9.0
+        }
+      ],
+      "expectedResults": {
+        "scheduleSize": 36,
+        "hasEmiPayments": true,
+        "balanceDecreases": true,
+        "balloonAmount": {
+          "value": 48000.0,
+          "tolerance": 0.1
+        },
+        "amortizedPrincipal": {
+          "value": 72000.0,
+          "tolerance": 0.1
+        },
+        "monthlyEMI": {
+          "value": 2290.77,
+          "tolerance": 1.0
+        },
+        "totalInterest": {
+          "value": 10467.72,
+          "tolerance": 5.0
+        },
+        "finalBalloonPayment": {
+          "value": 48000.0,
+          "tolerance": 0.01
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+    "testSuite": "BalloonLoanTests",
+    "description": "JSON-based test cases for Balloon Loan functionality",
+    "tests": [
+
+      {
+        "testName": "lowBalloonPercentage",
+        "description": "Test balloon loan with 20% balloon percentage",
+        "loanType": "BALLOON",
+        "principal": 150000.0,
+        "totalMonths": 18,
+        "startYear": 2024,
+        "startMonth": 1,
+        "balloonPercentage": 0.2,
+        "ratePhases": [
+          {
+            "months": 18,
+            "annualRate": 12.0
+          }
+        ],
+        "expectedResults": {
+          "scheduleSize": 18,
+          "hasEmiPayments": true,
+          "balanceDecreases": true,
+          "balloonAmount": {
+            "value": 30000.0,
+            "tolerance": 0.1
+          },
+          "amortizedPrincipal": {
+            "value": 120000.0,
+            "tolerance": 0.1
+          },
+          "monthlyEMI": {
+            "value": 7321.19,
+            "tolerance": 2.0
+          },
+          "totalInterest": {
+            "value": 11781.37,
+            "tolerance": 0.01
+          },
+          "finalBalloonPayment": {
+            "value": 30000.0,
+            "tolerance": 0.01
+          }
+        }
+      },
+      {
+        "testName": "balloonWithMultipleRates",
+        "description": "Test balloon loan with changing interest rates",
+        "loanType": "BALLOON",
+        "principal": 250000.0,
+        "totalMonths": 15,
+        "startYear": 2024,
+        "startMonth": 1,
+        "balloonPercentage": 0.4,
+        "ratePhases": [
+          {
+            "months": 8,
+            "annualRate": 9.0
+          },
+          {
+            "months": 7,
+            "annualRate": 11.0
+          }
+        ],
+        "expectedResults": {
+          "scheduleSize": 15,
+          "hasEmiPayments": true,
+          "balanceDecreases": true,
+          "balloonAmount": {
+            "value": 100000.0,
+            "tolerance": 0.1
+          },
+          "amortizedPrincipal": {
+            "value": 150000.0,
+            "tolerance": 0.1
+          },
+          "finalBalloonPayment": {
+            "value": 100000.0,
+            "tolerance": 1.0
+          }
+        }
+      },
+      {
+        "testName": "mediumTermBalloon",
+        "description": "Test balloon loan with 40% balloon percentage, 3-year term at 9% fixed annual interest",
+        "loanType": "BALLOON",
+        "principal": 120000.0,
+        "totalMonths": 36,
+        "startYear": 2024,
+        "startMonth": 1,
+        "balloonPercentage": 0.4,
+        "ratePhases": [
+          {
+            "months": 36,
+            "annualRate": 9.0
+          }
+        ],
+        "expectedResults": {
+          "scheduleSize": 36,
+          "hasEmiPayments": true,
+          "balanceDecreases": true,
+          "balloonAmount": {
+            "value": 48000.0,
+            "tolerance": 0.1
+          },
+          "amortizedPrincipal": {
+            "value": 72000.0,
+            "tolerance": 0.1
+          },
+          "monthlyEMI": {
+            "value": 2290.77,
+            "tolerance": 0.1
+            },
+            "totalInterest": {
+            "value": 10467.85,
+            "tolerance": 1.0
+            },
+
+          "finalBalloonPayment": {
+            "value": 48000.0,
+            "tolerance": 1.0
+          }
+        }
+      }
+,      
+      {
+        "testName": "shortTermBalloon",
+        "description": "Test short-term balloon loan (6 months)",
+        "loanType": "BALLOON",
+        "principal": 80000.0,
+        "totalMonths": 6,
+        "startYear": 2024,
+        "startMonth": 1,
+        "balloonPercentage": 0.6,
+        "ratePhases": [
+          {
+            "months": 6,
+            "annualRate": 15.0
+          }
+        ],
+        "expectedResults": {
+          "scheduleSize": 6,
+          "hasEmiPayments": true,
+          "balanceDecreases": true,
+          "balloonAmount": {
+            "value": 48000.0,
+            "tolerance": 0.1
+          },
+          "amortizedPrincipal": {
+            "value": 32000.0,
+            "tolerance": 0.1
+          },
+          "finalBalloonPayment": {
+            "value": 48000.0,
+            "tolerance": 1.0
+          }
+        }
+      }
+    ]
+  }
+  

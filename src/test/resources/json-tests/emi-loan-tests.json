@@ -1,0 +1,117 @@
+{
+  "testSuite": "EMILoanTests",
+  "description": "JSON-based test cases for EMI Loan functionality",
+  "tests": [
+    {
+      "testName": "fixedTenureEMI_daily",
+      "description": "Test fixed tenure EMI loan with daily compounding",
+      "loanType": "EMI",
+      "principal": 100000.0,
+      "totalMonths": 12,
+      "startYear": 2024,
+      "startMonth": 1,
+      "compoundingFrequency": "DAILY",
+      "option": 1,
+      "ratePhases": [
+        {
+          "months": 12,
+          "annualRate": 10.0
+        }
+      ],
+      "expectedResults": {
+        "scheduleSize": 12,
+        "finalBalanceZero": true,
+        "balanceDecreases": true,
+        "hasEmiPayments": true,
+        "monthlyEMI": {
+          "value": 8793.74,
+          "tolerance": 0.1
+        },
+        "totalInterest": {
+          "value": 5524.92,
+          "tolerance": 1.0
+        },
+        "firstMonthInterest": {
+          "value": 852.81,
+          "tolerance": 0.1
+        },
+        "totalEMIPaid": {
+          "value": 105524.93,
+          "tolerance": 1.0
+        }
+      }
+    },
+    {
+      "testName": "fixedEMIAmount",
+      "description": "Test fixed EMI amount loan",
+      "loanType": "EMI",
+      "principal": 150000.0,
+      "totalMonths": 24,
+      "startYear": 2024,
+      "startMonth": 1,
+      "option": 2,
+      "ratePhases": [
+        {
+          "months": 24,
+          "annualRate": 8.5
+        }
+      ],
+      "expectedResults": {
+        "scheduleSize": 24,
+        "equalEmiPayments": true,
+        "balanceDecreases": true,
+        "hasEmiPayments": true,
+        "monthlyEMI": {
+          "value": 6820.60,
+          "tolerance": 0.1
+        },
+        "totalInterest": {
+          "value": 13694.49,
+          "tolerance": 1.0
+        },
+        "totalEMIPaid": {
+          "value": 163694.47,
+          "tolerance": 1.0
+        }
+      }
+    },
+    {
+      "testName": "emiWithMoratorium",
+      "description": "Test EMI loan with moratorium period",
+      "loanType": "EMI",
+      "principal": 200000.0,
+      "totalMonths": 15,
+      "startYear": 2024,
+      "startMonth": 1,
+      "option": 1,
+      "ratePhases": [
+        {
+          "months": 15,
+          "annualRate": 9.0,
+          "moratorium": {
+            "months": 3,
+            "type": 1,
+            "amount": 0.0
+          }
+        }
+      ],
+      "expectedResults": {
+        "scheduleSize": 12,
+        "hasEmiPayments": true,
+        "balanceDecreases": true,
+        "monthlyEMI": {
+          "value": 17892.24,
+          "tolerance": 0.1
+        },
+        "totalInterest": {
+          "value": 10169.01,
+          "tolerance": 1.0
+        },
+        "totalEMIPaid": {
+          "value": 214706.84,
+          "tolerance": 1.0
+        }
+      }
+    }
+  ]
+}

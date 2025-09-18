@@ -1,0 +1,105 @@
+{
+  "testSuite": "BPIEdgeCaseTests",
+  "description": "Edge case tests for Broken Period Interest boundary conditions",
+  "tests": [
+    {
+      "testName": "bpiExactly15Days",
+      "description": "Test BPI with exactly 15 days (boundary condition)",
+      "loanType": "EMI",
+      "principal": 50000.0,
+      "totalMonths": 6,
+      "startYear": 2024,
+      "startMonth": 2,
+      "compoundingFrequency": "DAILY",
+      "option": 1,
+      "ratePhases": [
+        {
+          "months": 6,
+          "annualRate": 12.0,
+          "moratoriumMonths": 0,
+          "moratoriumType": 0,
+          "partialEMI": 0.0,
+          "disbursed": true,
+          "disbursedAmount": 50000.0,
+          "finalDisbursement": false,
+          "disbursalDay": 17,
+          "disbursalMonth": 1,
+          "disbursalYear": 2024
+        }
+      ],
+      "expectedResults": {
+        "scheduleSize": 6,
+        "finalBalance": {
+          "value": 0.0,
+          "tolerance": 1.0
+        }
+      }
+    },
+    {
+      "testName": "bpiNegativeDays",
+      "description": "Test BPI when disbursal is after loan start (should be 0)",
+      "loanType": "EMI",
+      "principal": 50000.0,
+      "totalMonths": 6,
+      "startYear": 2024,
+      "startMonth": 2,
+      "compoundingFrequency": "DAILY",
+      "option": 1,
+      "ratePhases": [
+        {
+          "months": 6,
+          "annualRate": 12.0,
+          "moratoriumMonths": 0,
+          "moratoriumType": 0,
+          "partialEMI": 0.0,
+          "disbursed": true,
+          "disbursedAmount": 50000.0,
+          "finalDisbursement": false,
+          "disbursalDay": 5,
+          "disbursalMonth": 2,
+          "disbursalYear": 2024
+        }
+      ],
+      "expectedResults": {
+        "scheduleSize": 6,
+        "finalBalance": {
+          "value": 0.0,
+          "tolerance": 1.0
+        }
+      }
+    },
+    {
+      "testName": "bpiInvalidDate",
+      "description": "Test BPI with invalid date (Feb 30)",
+      "loanType": "EMI",
+      "principal": 50000.0,
+      "totalMonths": 6,
+      "startYear": 2024,
+      "startMonth": 3,
+      "compoundingFrequency": "DAILY",
+      "option": 1,
+      "ratePhases": [
+        {
+          "months": 6,
+          "annualRate": 12.0,
+          "moratoriumMonths": 0,
+          "moratoriumType": 0,
+          "partialEMI": 0.0,
+          "disbursed": true,
+          "disbursedAmount": 50000.0,
+          "finalDisbursement": false,
+          "disbursalDay": 30,
+          "disbursalMonth": 2,
+          "disbursalYear": 2024
+        }
+      ],
+      "expectedResults": {
+        "scheduleSize": 6,
+        "finalBalance": {
+          "value": 0.0,
+          "tolerance": 1.0
+        }
+      }
+    }
+  ]
+}

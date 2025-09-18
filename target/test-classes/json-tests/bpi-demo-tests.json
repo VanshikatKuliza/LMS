@@ -1,0 +1,86 @@
+{
+  "testSuite": "BPIDemoTests",
+  "description": "Demonstration of Broken Period Interest with visible amortization",
+  "tests": [
+    {
+      "testName": "bpiUpfrontDemo",
+      "description": "BPI >15 days - should show upfront entry in schedule",
+      "loanType": "EMI",
+      "principal": 50000.0,
+      "totalMonths": 6,
+      "startYear": 2024,
+      "startMonth": 2,
+      "compoundingFrequency": "DAILY",
+      "option": 1,
+      "ratePhases": [
+        {
+          "months": 6,
+          "annualRate": 12.0,
+          "moratoriumMonths": 0,
+          "moratoriumType": 0,
+          "partialEMI": 0.0,
+          "disbursed": true,
+          "disbursedAmount": 50000.0,
+          "finalDisbursement": false,
+          "disbursalDay": 10,
+          "disbursalMonth": 1,
+          "disbursalYear": 2024
+        }
+      ],
+      "expectedResults": {
+        "totalInterest": {
+          "value": 2118.41,
+          "tolerance": 1.0
+        },
+        "totalEMIPaid": {
+          "value": 52118.41,
+          "tolerance": 1.0
+        },
+        "finalBalance": {
+          "value": 0.0,
+          "tolerance": 1.0
+        }
+      }
+    },
+    {
+      "testName": "bpiFirstEMIDemo",
+      "description": "BPI <=15 days - should add to first EMI",
+      "loanType": "EMI",
+      "principal": 50000.0,
+      "totalMonths": 6,
+      "startYear": 2024,
+      "startMonth": 2,
+      "compoundingFrequency": "DAILY",
+      "option": 1,
+      "ratePhases": [
+        {
+          "months": 6,
+          "annualRate": 12.0,
+          "moratoriumMonths": 0,
+          "moratoriumType": 0,
+          "partialEMI": 0.0,
+          "disbursed": true,
+          "disbursedAmount": 50000.0,
+          "finalDisbursement": false,
+          "disbursalDay": 25,
+          "disbursalMonth": 1,
+          "disbursalYear": 2024
+        }
+      ],
+      "expectedResults": {
+        "totalInterest": {
+          "value": 1860.09,
+          "tolerance": 1.0
+        },
+        "totalEMIPaid": {
+          "value": 51860.09,
+          "tolerance": 1.0
+        },
+        "finalBalance": {
+          "value": 0.0,
+          "tolerance": 1.0
+        }
+      }
+    }
+  ]
+}
